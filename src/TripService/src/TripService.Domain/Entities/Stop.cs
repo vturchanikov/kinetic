@@ -8,5 +8,5 @@ public class Stop
     public required string Address { get; set; }
 
     public Locality Locality { get; set; } = null!;
-    public ICollection<TripStop> TripStops { get; set; } = null!;
+    public ICollection<TripStop> TripStops { get; set; } = [];
 }

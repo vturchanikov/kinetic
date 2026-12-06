@@ -8,5 +8,5 @@ public class Route
     public required string Name { get; set; }
     public RouteStatus Status { get; set; }
 
-    public ICollection<RouteStop> RouteStops { get; set; } = null!;
+    public ICollection<RouteStop> RouteStops { get; set; } = [];
 }
