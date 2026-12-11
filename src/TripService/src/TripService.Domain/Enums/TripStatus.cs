@@ -2,7 +2,7 @@
 
 public enum TripStatus
 {
-    Cancelled,
-    Scheduled,
-    Completed
+    Cancelled = 0,
+    Scheduled = 1,
+    Completed = 2
 }

@@ -23,11 +23,5 @@ public class TripConfiguration : IEntityTypeConfiguration<Trip>
             .HasForeignKey(x => x.RouteId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasMany(x => x.TripStops)
-            .WithOne(x => x.Trip)
-            .HasForeignKey(x => x.TripId)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -15,10 +15,6 @@ public class TripStopConfiguration : IEntityTypeConfiguration<TripStop>
         builder.Property(x => x.SequenceNumber)
             .IsRequired();
 
-        builder.Property(x => x.ArrivalTime);
-
-        builder.Property(x => x.DepartureTime);
-
         builder.HasIndex(x => new { x.TripId, x.SequenceNumber })
             .IsUnique();
 

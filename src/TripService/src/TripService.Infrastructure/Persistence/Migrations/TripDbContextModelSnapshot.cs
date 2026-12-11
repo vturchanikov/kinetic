@@ -3,20 +3,17 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using TripService.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace TripService.Infrastructure.Persistance.Migrations
+namespace TripService.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(TripDbContext))]
-    [Migration("20261206221905_InitialCreate")]
-    partial class InitialCreate
+    partial class TripDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
