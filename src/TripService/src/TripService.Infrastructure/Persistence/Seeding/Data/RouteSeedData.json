@@ -1,0 +1,204 @@
+[
+  {
+    "Name": "Atlanta - Nashville",
+    "Status": 1,
+    "Stops": [
+      {
+        "SequenceNumber": 1,
+        "StateCode": "GA",
+        "LocalityName": "Atlanta",
+        "StopName": "Atlanta Central Station"
+      },
+      {
+        "SequenceNumber": 2,
+        "StateCode": "TN",
+        "LocalityName": "Chattanooga",
+        "StopName": "Chattanooga Station"
+      },
+      {
+        "SequenceNumber": 3,
+        "StateCode": "TN",
+        "LocalityName": "Nashville",
+        "StopName": "Nashville Central Station"
+      }
+    ],
+    "Trips": [
+      {
+        "BusId": 1,
+        "Status": 2,
+        "Timetable": [
+          {
+            "SequenceNumber": 1,
+            "ArrivalTime": null,
+            "DepartureTime": "2026-12-10T08:00:00-05:00"
+          },
+          {
+            "SequenceNumber": 2,
+            "ArrivalTime": "2026-12-10T10:00:00-05:00",
+            "DepartureTime": "2026-12-10T10:15:00-05:00"
+          },
+          {
+            "SequenceNumber": 3,
+            "ArrivalTime": "2026-12-10T11:30:00-06:00",
+            "DepartureTime": null
+          }
+        ]
+      },
+      {
+        "BusId": 1,
+        "Status": 1,
+        "Timetable": [
+          {
+            "SequenceNumber": 1,
+            "ArrivalTime": null,
+            "DepartureTime": "2027-01-15T08:00:00-05:00"
+          },
+          {
+            "SequenceNumber": 2,
+            "ArrivalTime": "2027-01-15T10:00:00-05:00",
+            "DepartureTime": "2027-01-15T10:15:00-05:00"
+          },
+          {
+            "SequenceNumber": 3,
+            "ArrivalTime": "2027-01-15T11:30:00-06:00",
+            "DepartureTime": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Name": "Columbus - Montgomery",
+    "Status": 1,
+    "Stops": [
+      {
+        "SequenceNumber": 1,
+        "StateCode": "GA",
+        "LocalityName": "Columbus",
+        "StopName": "Columbus Station"
+      },
+      {
+        "SequenceNumber": 2,
+        "StateCode": "AL",
+        "LocalityName": "Auburn",
+        "StopName": "Auburn Station"
+      },
+      {
+        "SequenceNumber": 3,
+        "StateCode": "AL",
+        "LocalityName": "Montgomery",
+        "StopName": "Montgomery Station"
+      }
+    ],
+    "Trips": [
+      {
+        "BusId": 2,
+        "Status": 0,
+        "Timetable": [
+          {
+            "SequenceNumber": 1,
+            "ArrivalTime": null,
+            "DepartureTime": "2026-12-12T18:00:00-05:00"
+          },
+          {
+            "SequenceNumber": 2,
+            "ArrivalTime": "2026-12-12T17:45:00-06:00",
+            "DepartureTime": "2026-12-12T17:55:00-06:00"
+          },
+          {
+            "SequenceNumber": 3,
+            "ArrivalTime": "2026-12-12T18:55:00-06:00",
+            "DepartureTime": null
+          }
+        ]
+      },
+      {
+        "BusId": 2,
+        "Status": 1,
+        "Timetable": [
+          {
+            "SequenceNumber": 1,
+            "ArrivalTime": null,
+            "DepartureTime": "2027-01-15T18:00:00-05:00"
+          },
+          {
+            "SequenceNumber": 2,
+            "ArrivalTime": "2027-01-15T17:45:00-06:00",
+            "DepartureTime": "2027-01-15T17:55:00-06:00"
+          },
+          {
+            "SequenceNumber": 3,
+            "ArrivalTime": "2027-01-15T18:55:00-06:00",
+            "DepartureTime": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Name": "Dallas - Phoenix",
+    "Status": 1,
+    "Stops": [
+      {
+        "SequenceNumber": 1,
+        "StateCode": "TX",
+        "LocalityName": "Dallas",
+        "StopName": "Dallas Central Station"
+      },
+      {
+        "SequenceNumber": 2,
+        "StateCode": "TX",
+        "LocalityName": "El Paso",
+        "StopName": "El Paso Station"
+      },
+      {
+        "SequenceNumber": 3,
+        "StateCode": "AZ",
+        "LocalityName": "Phoenix",
+        "StopName": "Phoenix Central Station"
+      }
+    ],
+    "Trips": [
+      {
+        "BusId": 3,
+        "Status": 1,
+        "Timetable": [
+          {
+            "SequenceNumber": 1,
+            "ArrivalTime": null,
+            "DepartureTime": "2027-01-16T07:00:00-06:00"
+          },
+          {
+            "SequenceNumber": 2,
+            "ArrivalTime": "2027-01-16T16:30:00-07:00",
+            "DepartureTime": "2027-01-16T17:15:00-07:00"
+          },
+          {
+            "SequenceNumber": 3,
+            "ArrivalTime": "2027-01-16T23:45:00-07:00",
+            "DepartureTime": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Name": "Birmingham - Atlanta Airport",
+    "Status": 0,
+    "Stops": [
+      {
+        "SequenceNumber": 1,
+        "StateCode": "AL",
+        "LocalityName": "Birmingham",
+        "StopName": "Birmingham Central Station"
+      },
+      {
+        "SequenceNumber": 2,
+        "StateCode": "GA",
+        "LocalityName": "Atlanta",
+        "StopName": "Atlanta Airport Stop"
+      }
+    ],
+    "Trips": []
+  }
+]

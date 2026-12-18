@@ -6,9 +6,9 @@ Full domain rules, timetable rules and EF configuration decisions: @docs/domain-
 
 ## Current state
 
-Exists: Domain entities (currently plain public-setter POCOs), status enums, EF configurations for all 7 entities, `TripDbContext`, SQL Server registration in the Api, initial migration (generated and reviewed).
+Exists: encapsulated Domain entities with `Create` factories and rules, value objects (`StateCode`, `TimeZoneId`, `StopTime`), status enums, EF configurations for all 7 entities, `TripDbContext`, SQL Server registration in the Api, migrations (`InitialCreate`, `AddLocalityTimeZoneId`), and `SeedTripDb`, which migrates and seeds in Development. Seed trips use bus Ids 1 to 3, assumed to match the FleetService seed; nothing checks this.
 
-Not done: `TripService.Application` is empty; `Program.cs` registers only the DbContext; no controllers, MediatR, validation, exception handling, FleetService integration or tests.
+Not done: `TripService.Application` is empty; `Program.cs` registers only the DbContext and runs the seeder; no controllers, MediatR, validation, exception handling, FleetService integration or tests.
 
 Check the repo and the database before assuming anything, in particular whether `InitialCreate` was applied. Migrations live in `Infrastructure/Persistence/Migrations` (the earlier `Persistance` typo is fixed).
 
@@ -46,7 +46,7 @@ Evaluate the real use cases, avoid a generic repository framework, and **explain
 
 - `Trip.BusId` is an external reference to FleetService: no EF relationship, no FK. Verify existence and eligibility through a FleetService integration, never FleetServiceDb. The bus-assignment workflow and its consistency requirements are not implemented yet.
 - Creating a Trip from a Route copies RouteStops into **new** TripStops, atomically (details in the domain doc). Never reuse RouteStop entities as TripStops and never load RouteStops dynamically to show a Trip.
-- Domain entities should move to private setters, private parameterless ctor and domain methods per the domain doc; Route and Trip control their child collections and status transitions.
+- Domain entities use private setters, a private parameterless ctor and domain methods; Route and Trip control their child collections and status transitions.
 - Do not add statuses, route codes, coordinates or Trip-level departure/arrival fields without a concrete requirement.
 - Do not silently use the server's local time zone (see domain doc).
 - Add the new exception types to the centralized exception handler mapping.

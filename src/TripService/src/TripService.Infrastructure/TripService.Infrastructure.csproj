@@ -19,4 +19,13 @@
     <ProjectReference Include="..\TripService.Domain\TripService.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="Persistence\Seeding\Data\LocationSeedData.json" Link="Seeding\Data\LocationSeedData.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Persistence\Seeding\Data\RouteSeedData.json" Link="Seeding\Data\RouteSeedData.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

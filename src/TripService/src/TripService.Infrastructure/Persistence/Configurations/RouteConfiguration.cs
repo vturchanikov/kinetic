@@ -18,5 +18,9 @@ public class RouteConfiguration : IEntityTypeConfiguration<Route>
 
         builder.Property(x => x.Status)
             .IsRequired();
+
+        builder.Navigation(x => x.RouteStops)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .AutoInclude();
     }
 }

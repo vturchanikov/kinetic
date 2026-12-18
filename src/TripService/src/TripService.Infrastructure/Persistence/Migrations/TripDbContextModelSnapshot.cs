@@ -38,6 +38,11 @@ namespace TripService.Infrastructure.Persistence.Migrations
                     b.Property<int>("StateId")
                         .HasColumnType("int");
 
+                    b.Property<string>("TimeZoneId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("StateId", "Name")

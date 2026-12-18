@@ -12,7 +12,7 @@ using TripService.Infrastructure.Persistence;
 namespace TripService.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(TripDbContext))]
-    [Migration("20261206221905_InitialCreate")]
+    [Migration("20261218152555_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -40,6 +40,11 @@ namespace TripService.Infrastructure.Persistence.Migrations
 
                     b.Property<int>("StateId")
                         .HasColumnType("int");
+
+                    b.Property<string>("TimeZoneId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
 

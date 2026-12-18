@@ -2,11 +2,32 @@
 
 public class RouteStop
 {
-    public int Id { get; set; }
-    public int RouteId { get; set; }
-    public int StopId { get; set; }
-    public int SequenceNumber { get; set; }
+    private RouteStop() { }
+    public int Id { get; private set; }
+    public int RouteId { get; private set; }
+    public int StopId { get; private set; }
+    public int SequenceNumber { get; private set; }
 
-    public Route Route { get; set; } = null!;
-    public Stop Stop { get; set; } = null!;
+    public Route Route { get; private set; } = null!;
+    public Stop Stop { get; private set; } = null!;
+
+    internal static RouteStop Create(int stopId, int sequenceNumber)
+    {
+        if(stopId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(stopId), stopId, "Stop Id must be greater than zero");
+        }
+        if(sequenceNumber <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(sequenceNumber), sequenceNumber, "Sequence Number must be greater than zero");
+        }
+
+        var routeStop = new RouteStop
+        {
+            StopId = stopId,
+            SequenceNumber = sequenceNumber
+        };
+
+        return routeStop;
+    }
 }

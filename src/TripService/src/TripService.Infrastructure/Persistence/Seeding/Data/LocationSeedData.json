@@ -1,0 +1,136 @@
+[
+  {
+    "Code": "AL",
+    "Name": "Alabama",
+    "Localities": [
+      {
+        "Name": "Auburn",
+        "TimeZoneId": "America/Chicago",
+        "Stops": [
+          {
+            "Name": "Auburn Station",
+            "Address": "100 Sample Street"
+          }
+        ]
+      },
+      {
+        "Name": "Birmingham",
+        "TimeZoneId": "America/Chicago",
+        "Stops": [
+          {
+            "Name": "Birmingham Central Station",
+            "Address": "200 Sample Avenue"
+          }
+        ]
+      },
+      {
+        "Name": "Montgomery",
+        "TimeZoneId": "America/Chicago",
+        "Stops": [
+          {
+            "Name": "Montgomery Station",
+            "Address": "300 Sample Street"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Code": "AZ",
+    "Name": "Arizona",
+    "Localities": [
+      {
+        "Name": "Phoenix",
+        "TimeZoneId": "America/Phoenix",
+        "Stops": [
+          {
+            "Name": "Phoenix Central Station",
+            "Address": "400 Sample Road"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Code": "GA",
+    "Name": "Georgia",
+    "Localities": [
+      {
+        "Name": "Atlanta",
+        "TimeZoneId": "America/New_York",
+        "Stops": [
+          {
+            "Name": "Atlanta Central Station",
+            "Address": "500 Sample Street"
+          },
+          {
+            "Name": "Atlanta Airport Stop",
+            "Address": "510 Sample Parkway"
+          }
+        ]
+      },
+      {
+        "Name": "Columbus",
+        "TimeZoneId": "America/New_York",
+        "Stops": [
+          {
+            "Name": "Columbus Station",
+            "Address": "600 Sample Avenue"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Code": "TN",
+    "Name": "Tennessee",
+    "Localities": [
+      {
+        "Name": "Chattanooga",
+        "TimeZoneId": "America/New_York",
+        "Stops": [
+          {
+            "Name": "Chattanooga Station",
+            "Address": "700 Sample Street"
+          }
+        ]
+      },
+      {
+        "Name": "Nashville",
+        "TimeZoneId": "America/Chicago",
+        "Stops": [
+          {
+            "Name": "Nashville Central Station",
+            "Address": "800 Sample Avenue"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Code": "TX",
+    "Name": "Texas",
+    "Localities": [
+      {
+        "Name": "Dallas",
+        "TimeZoneId": "America/Chicago",
+        "Stops": [
+          {
+            "Name": "Dallas Central Station",
+            "Address": "900 Sample Street"
+          }
+        ]
+      },
+      {
+        "Name": "El Paso",
+        "TimeZoneId": "America/Denver",
+        "Stops": [
+          {
+            "Name": "El Paso Station",
+            "Address": "1000 Sample Road"
+          }
+        ]
+      }
+    ]
+  }
+]

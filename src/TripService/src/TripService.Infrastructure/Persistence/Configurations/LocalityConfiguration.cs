@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TripService.Domain.Entities;
+using TripService.Domain.ValueObjects;
 
 namespace TripService.Infrastructure.Persistence.Configurations;
 
@@ -15,6 +16,13 @@ public class LocalityConfiguration : IEntityTypeConfiguration<Locality>
         builder.Property(x => x.Name)
             .IsRequired()
             .HasMaxLength(80);
+
+        builder.Property(x => x.TimeZoneId)
+            .HasConversion(
+                timeZone => timeZone.Value,
+                value => TimeZoneId.Create(value))
+            .IsRequired()
+            .HasMaxLength(50);
 
         builder.HasIndex(x => new { x.StateId, x.Name })
             .IsUnique();
