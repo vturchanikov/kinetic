@@ -6,7 +6,7 @@ Full domain rules, timetable rules and EF configuration decisions: @docs/domain-
 
 ## Current state
 
-Exists: encapsulated Domain entities with `Create` factories and rules, value objects (`StateCode`, `TimeZoneId`, `StopTime`), status enums, EF configurations for all 7 entities, `TripDbContext`, SQL Server registration in the Api, migrations (`InitialCreate`, `AddLocalityTimeZoneId`), and `SeedTripDb`, which migrates and seeds in Development. Seed trips use bus Ids 1 to 3, assumed to match the FleetService seed; nothing checks this.
+Exists: encapsulated Domain entities with `Create` factories and rules, value objects (`StateCode`, `TimeZoneId`, `StopTime`), status enums, EF configurations for all 7 entities, `TripDbContext`, SQL Server registration in the Api, a single migration (`InitialCreate`), and `SeedTripDb`, which migrates and seeds in Development. Seed trips use bus Ids 1 to 3, assumed to match the FleetService seed; nothing checks this.
 
 Not done: `TripService.Application` is empty; `Program.cs` registers only the DbContext and runs the seeder; no controllers, MediatR, validation, exception handling, FleetService integration or tests.
 

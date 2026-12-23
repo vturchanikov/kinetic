@@ -12,7 +12,6 @@ public class Trip
     public int RouteId { get; private set; }
     public TripStatus Status { get; private set; }
 
-    public Route Route { get; private set; } = null!;
     public IReadOnlyCollection<TripStop> TripStops => _tripStops;
 
     public static Trip Create(Route route, int busId, IReadOnlyCollection<StopTime> timetable)

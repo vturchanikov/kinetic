@@ -18,7 +18,7 @@ public class TripConfiguration : IEntityTypeConfiguration<Trip>
         builder.Property(x => x.Status)
             .IsRequired();
 
-        builder.HasOne(x => x.Route)
+        builder.HasOne<Route>()
             .WithMany()
             .HasForeignKey(x => x.RouteId)
             .IsRequired()
