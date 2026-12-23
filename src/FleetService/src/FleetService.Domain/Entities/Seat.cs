@@ -13,7 +13,7 @@ public class Seat
     public int Id { get; private set; }
     public int Number { get; private set; }
     public SeatStatus Status { get; private set; }
-    public int BusId { get; private set; }
+    public Guid BusId { get; private set; }
     public Bus Bus { get; private set; } = null!;
 
     internal static Seat Create(int number)

@@ -7,7 +7,7 @@ public class Bus
 {
     private readonly List<Seat> _seats = [];
     private Bus() { }
-    public int Id { get; private set; }
+    public Guid Id { get; private set; }
     public string Code { get; private set; } = null!;
     public string Model { get; private set; } = null!;
     public int Capacity { get; private set; }
@@ -36,6 +36,7 @@ public class Bus
 
         var bus = new Bus()
         {
+            Id = Guid.NewGuid(),
             Code = code,
             Model = model,
             Capacity = capacity,

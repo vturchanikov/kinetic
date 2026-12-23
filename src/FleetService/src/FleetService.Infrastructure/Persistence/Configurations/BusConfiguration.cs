@@ -8,7 +8,10 @@ public class BusConfiguration : IEntityTypeConfiguration<Bus>
 {
     public void Configure(EntityTypeBuilder<Bus> builder)
     {
-        builder.HasKey(x => x.Id);
+        builder.HasKey(b => b.Id);
+
+        builder.Property(b => b.Id)
+            .ValueGeneratedNever();
 
         builder.Property(b => b.Code)
             .IsRequired()
