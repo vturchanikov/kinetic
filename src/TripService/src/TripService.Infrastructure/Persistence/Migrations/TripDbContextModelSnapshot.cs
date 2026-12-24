@@ -53,11 +53,8 @@ namespace TripService.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TripService.Domain.Entities.Route", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -80,14 +77,14 @@ namespace TripService.Infrastructure.Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("RouteId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("RouteId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("SequenceNumber")
                         .HasColumnType("int");
 
-                    b.Property<int>("StopId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("StopId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -128,11 +125,8 @@ namespace TripService.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TripService.Domain.Entities.Stop", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -156,17 +150,14 @@ namespace TripService.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TripService.Domain.Entities.Trip", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("BusId")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("BusId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("RouteId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("RouteId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -195,11 +186,11 @@ namespace TripService.Infrastructure.Persistence.Migrations
                     b.Property<int>("SequenceNumber")
                         .HasColumnType("int");
 
-                    b.Property<int>("StopId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("StopId")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("TripId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("TripId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -224,21 +215,17 @@ namespace TripService.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TripService.Domain.Entities.RouteStop", b =>
                 {
-                    b.HasOne("TripService.Domain.Entities.Route", "Route")
+                    b.HasOne("TripService.Domain.Entities.Route", null)
                         .WithMany("RouteStops")
                         .HasForeignKey("RouteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("TripService.Domain.Entities.Stop", "Stop")
+                    b.HasOne("TripService.Domain.Entities.Stop", null)
                         .WithMany()
                         .HasForeignKey("StopId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.Navigation("Route");
-
-                    b.Navigation("Stop");
                 });
 
             modelBuilder.Entity("TripService.Domain.Entities.Stop", b =>
@@ -254,32 +241,26 @@ namespace TripService.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TripService.Domain.Entities.Trip", b =>
                 {
-                    b.HasOne("TripService.Domain.Entities.Route", "Route")
+                    b.HasOne("TripService.Domain.Entities.Route", null)
                         .WithMany()
                         .HasForeignKey("RouteId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.Navigation("Route");
                 });
 
             modelBuilder.Entity("TripService.Domain.Entities.TripStop", b =>
                 {
-                    b.HasOne("TripService.Domain.Entities.Stop", "Stop")
-                        .WithMany("TripStops")
+                    b.HasOne("TripService.Domain.Entities.Stop", null)
+                        .WithMany()
                         .HasForeignKey("StopId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TripService.Domain.Entities.Trip", "Trip")
+                    b.HasOne("TripService.Domain.Entities.Trip", null)
                         .WithMany("TripStops")
                         .HasForeignKey("TripId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Stop");
-
-                    b.Navigation("Trip");
                 });
 
             modelBuilder.Entity("TripService.Domain.Entities.Locality", b =>
@@ -295,11 +276,6 @@ namespace TripService.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("TripService.Domain.Entities.State", b =>
                 {
                     b.Navigation("Localities");
-                });
-
-            modelBuilder.Entity("TripService.Domain.Entities.Stop", b =>
-                {
-                    b.Navigation("TripStops");
                 });
 
             modelBuilder.Entity("TripService.Domain.Entities.Trip", b =>

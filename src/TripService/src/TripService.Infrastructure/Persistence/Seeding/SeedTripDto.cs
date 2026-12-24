@@ -9,7 +9,7 @@ namespace TripService.Infrastructure.Persistence.Seeding;
 public class SeedTripDto
 {
     /// <summary>Id of a bus in FleetService. Not validated here: no FK, no cross-service call.</summary>
-    public required int BusId { get; init; }
+    public required Guid BusId { get; init; }
     public TripStatus Status { get; init; }
     public List<SeedTripStopDto> Timetable { get; init; } = [];
 }

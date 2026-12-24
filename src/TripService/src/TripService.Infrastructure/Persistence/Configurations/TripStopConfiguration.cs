@@ -18,14 +18,14 @@ public class TripStopConfiguration : IEntityTypeConfiguration<TripStop>
         builder.HasIndex(x => new { x.TripId, x.SequenceNumber })
             .IsUnique();
 
-        builder.HasOne(x => x.Trip)
+        builder.HasOne<Trip>()
             .WithMany(x => x.TripStops)
             .HasForeignKey(x => x.TripId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasOne(x => x.Stop)
-            .WithMany(x => x.TripStops)
+        builder.HasOne<Stop>()
+            .WithMany()
             .HasForeignKey(x => x.StopId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);

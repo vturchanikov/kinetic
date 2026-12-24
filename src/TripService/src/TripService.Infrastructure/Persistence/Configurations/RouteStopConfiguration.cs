@@ -18,13 +18,13 @@ public class RouteStopConfiguration : IEntityTypeConfiguration<RouteStop>
         builder.HasIndex(x => new { x.RouteId, x.SequenceNumber })
             .IsUnique();
 
-        builder.HasOne(x => x.Route)
+        builder.HasOne<Route>()
             .WithMany(x => x.RouteStops)
             .HasForeignKey(x => x.RouteId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasOne(x => x.Stop)
+        builder.HasOne<Stop>()
             .WithMany()
             .HasForeignKey(x => x.StopId)
             .IsRequired()

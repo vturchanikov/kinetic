@@ -4,18 +4,15 @@ public class RouteStop
 {
     private RouteStop() { }
     public int Id { get; private set; }
-    public int RouteId { get; private set; }
-    public int StopId { get; private set; }
+    public Guid RouteId { get; private set; }
+    public Guid StopId { get; private set; }
     public int SequenceNumber { get; private set; }
 
-    public Route Route { get; private set; } = null!;
-    public Stop Stop { get; private set; } = null!;
-
-    internal static RouteStop Create(int stopId, int sequenceNumber)
+    internal static RouteStop Create(Guid stopId, int sequenceNumber)
     {
-        if(stopId <= 0)
+        if(stopId == Guid.Empty)
         {
-            throw new ArgumentOutOfRangeException(nameof(stopId), stopId, "Stop Id must be greater than zero");
+            throw new ArgumentException("Stop Id cannot be empty GUID");
         }
         if(sequenceNumber <= 0)
         {

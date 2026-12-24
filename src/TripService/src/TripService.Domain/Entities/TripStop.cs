@@ -4,20 +4,20 @@ public class TripStop
 {
     private TripStop() { }
     public int Id { get; private set; }
-    public int TripId { get; private set; }
-    public int StopId { get; private set; }
+    public Guid TripId { get; private set; }
+    public Guid StopId { get; private set; }
     public int SequenceNumber { get; private set; }
 
     public DateTimeOffset? ArrivalTime { get; private set; }
     public DateTimeOffset? DepartureTime { get; private set; }
 
-    public Trip Trip { get; private set; } = null!;
-    public Stop Stop { get; private set; } = null!;
-
     internal static TripStop Create(
-        int stopId, int sequenceNumber, DateTimeOffset? arrivalTime, DateTimeOffset? departureTime)
+        Guid stopId, int sequenceNumber, DateTimeOffset? arrivalTime, DateTimeOffset? departureTime)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(stopId);
+        if(stopId == Guid.Empty)
+        {
+            throw new ArgumentException("Stop id cannot be an empty GUID");
+        }
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(sequenceNumber);
 
         var tripStop = new TripStop

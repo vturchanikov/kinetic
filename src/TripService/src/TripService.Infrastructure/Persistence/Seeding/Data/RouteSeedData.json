@@ -24,7 +24,7 @@
     ],
     "Trips": [
       {
-        "BusId": 1,
+        "BusId": "a12f7c31-8d42-4b95-9e61-2c8f5a703d11",
         "Status": 2,
         "Timetable": [
           {
@@ -45,7 +45,7 @@
         ]
       },
       {
-        "BusId": 1,
+        "BusId": "a12f7c31-8d42-4b95-9e61-2c8f5a703d11",
         "Status": 1,
         "Timetable": [
           {
@@ -92,7 +92,7 @@
     ],
     "Trips": [
       {
-        "BusId": 2,
+        "BusId": "b23e8d42-9a53-4c06-af72-3d9e6b814e22",
         "Status": 0,
         "Timetable": [
           {
@@ -113,7 +113,7 @@
         ]
       },
       {
-        "BusId": 2,
+        "BusId": "b23e8d42-9a53-4c06-af72-3d9e6b814e22",
         "Status": 1,
         "Timetable": [
           {
@@ -160,7 +160,7 @@
     ],
     "Trips": [
       {
-        "BusId": 3,
+        "BusId": "c34f9e53-ab64-4d17-b083-4eaf7c925f33",
         "Status": 1,
         "Timetable": [
           {

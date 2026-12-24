@@ -3,13 +3,12 @@
 public class Stop
 {
     private Stop() { }
-    public int Id { get; private set; }
+    public Guid Id { get; private set; }
     public string Name { get; private set; } = null!;
     public int LocalityId { get; private set; }
     public string Address { get; private set; } = null!;
 
     public Locality Locality { get; private set; } = null!;
-    public ICollection<TripStop> TripStops { get; private set; } = [];
 
     public static Stop Create(string name, int localityId, string address)
     {
@@ -28,6 +27,7 @@ public class Stop
 
         var stop = new Stop
         {
+            Id = Guid.NewGuid(),
             Name = name,
             LocalityId = localityId,
             Address = address

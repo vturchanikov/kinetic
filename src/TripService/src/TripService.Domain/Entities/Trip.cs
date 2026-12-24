@@ -7,18 +7,26 @@ public class Trip
 {
     private Trip() { }
     private readonly List<TripStop> _tripStops = [];
-    public int Id { get; private set; }
-    public int BusId { get; private set; }
-    public int RouteId { get; private set; }
+    public Guid Id { get; private set; }
+    public Guid BusId { get; private set; }
+    public Guid RouteId { get; private set; }
     public TripStatus Status { get; private set; }
 
     public IReadOnlyCollection<TripStop> TripStops => _tripStops;
 
-    public static Trip Create(Route route, int busId, IReadOnlyCollection<StopTime> timetable)
+    public static Trip Create(Route route, Guid busId, IReadOnlyCollection<StopTime> timetable)
     {
         ArgumentNullException.ThrowIfNull(route);
         ArgumentNullException.ThrowIfNull(timetable);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(busId);
+        
+        if(busId == Guid.Empty)
+        {
+            throw new ArgumentException("Bus id cannot be empty GUID");
+        }
+        if (route.Id == Guid.Empty)
+        {
+            throw new ArgumentException("Route id cannot be empty GUID");
+        }
 
         if (route.Status != RouteStatus.Active)
         {
@@ -35,6 +43,7 @@ public class Trip
 
         var trip = new Trip
         {
+            Id = Guid.NewGuid(),
             RouteId = route.Id,
             BusId = busId,
             Status = TripStatus.Scheduled

@@ -6,7 +6,7 @@ public class Route
 {
     private Route() { }
     private readonly List<RouteStop> _routeStops = [];
-    public int Id { get; private set; }
+    public Guid Id { get; private set; }
     public string Name { get; private set; } = null!;
     public RouteStatus Status { get; private set; }
 
@@ -21,6 +21,7 @@ public class Route
 
         Route route = new Route
         {
+            Id = Guid.NewGuid(),
             Name = name,
             Status = RouteStatus.Inactive,
         };
@@ -28,8 +29,12 @@ public class Route
         return route;
     }
 
-    public void AddStop(int stopId, int sequenceNumber)
+    public void AddStop(Guid stopId, int sequenceNumber)
     {
+        if(stopId == Guid.Empty)
+        {
+            throw new ArgumentException("Stop id cannot be an empty GUID");
+        }
         if(Status  == RouteStatus.Active)
         {
             throw new InvalidOperationException("Cannot add new stops to an active route");
