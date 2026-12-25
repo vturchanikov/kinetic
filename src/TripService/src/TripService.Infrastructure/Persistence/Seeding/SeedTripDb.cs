@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using TripService.Domain.Entities;
 using TripService.Domain.Enums;
+using TripService.Domain.Models;
 using TripService.Domain.ValueObjects;
 
 namespace TripService.Infrastructure.Persistence.Seeding;
@@ -36,6 +37,7 @@ public class SeedTripDb
         var states = await AddStatesAsync(context, stateDtos, cancellationToken);
         var localities = await AddLocalitiesAsync(context, stateDtos, states, cancellationToken);
         var stops = await AddStopsAsync(context, stateDtos, localities, cancellationToken);
+
         await AddRoutesAndTripsAsync(context, routeDtos, stops, cancellationToken);
 
         await transaction.CommitAsync(cancellationToken);
@@ -118,10 +120,10 @@ public class SeedTripDb
     }
 
     private static async Task AddRoutesAndTripsAsync(
-        TripDbContext context,
-        List<SeedRouteDto> routeDtos,
-        Dictionary<StopKey, Stop> stops,
-        CancellationToken cancellationToken)
+         TripDbContext context,
+         List<SeedRouteDto> routeDtos,
+         Dictionary<StopKey, Stop> stops,
+         CancellationToken cancellationToken)
     {
         foreach (var routeDto in routeDtos)
         {
@@ -153,29 +155,48 @@ public class SeedTripDb
 
     private static Trip CreateTrip(Route route, SeedTripDto dto)
     {
-        var timetable = dto.Timetable
-            .Select(t => new StopTime(t.SequenceNumber, t.ArrivalTime, t.DepartureTime))
+        var stops = route.RouteStops
+            .Select(routeStop =>
+            {
+                var timetableEntry = dto.Timetable.SingleOrDefault(
+                    t => t.SequenceNumber == routeStop.SequenceNumber);
+
+                if (timetableEntry is null)
+                {
+                    throw new InvalidOperationException(
+                        $"Missing timetable entry for sequence {routeStop.SequenceNumber}.");
+                }
+
+                return new CreateTripStopDefinition(
+                    routeStop.StopId,
+                    routeStop.SequenceNumber,
+                    timetableEntry.ArrivalTime,
+                    timetableEntry.DepartureTime);
+            })
             .ToList();
 
-        var trip = Trip.Create(route, dto.BusId, timetable);
+        var trip = Trip.Create(stops, dto.BusId);
 
         switch (dto.Status)
         {
             case TripStatus.Scheduled:
                 break;
+
             case TripStatus.Cancelled:
                 trip.Cancel();
                 break;
+
             case TripStatus.Completed:
                 trip.Complete();
                 break;
+
             default:
-                throw new InvalidOperationException($"Unknown trip status '{dto.Status}' in seed data.");
+                throw new InvalidOperationException(
+                    $"Unknown trip status '{dto.Status}' in seed data.");
         }
 
         return trip;
     }
-
     private readonly record struct LocalityKey(string StateCode, string LocalityName);
 
     private readonly record struct StopKey(string StateCode, string LocalityName, string StopName);

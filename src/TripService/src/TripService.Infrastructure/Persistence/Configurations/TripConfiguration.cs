@@ -21,12 +21,6 @@ public class TripConfiguration : IEntityTypeConfiguration<Trip>
         builder.Property(x => x.Status)
             .IsRequired();
 
-        builder.HasOne<Route>()
-            .WithMany()
-            .HasForeignKey(x => x.RouteId)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.Navigation(x => x.TripStops)
             .UsePropertyAccessMode(PropertyAccessMode.Field)
             .AutoInclude();

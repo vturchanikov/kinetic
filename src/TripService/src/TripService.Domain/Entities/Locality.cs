@@ -10,7 +10,6 @@ public class Locality
     public TimeZoneId TimeZoneId { get; private set; } = null!;
     public int StateId { get; private set; }
     public State State { get; private set; } = null!;
-    public ICollection<Stop> Stops { get; private set; } = [];
 
     public static Locality Create(string name, int stateId, TimeZoneId timeZoneId)
     {

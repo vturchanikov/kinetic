@@ -1,4 +1,5 @@
 ﻿using TripService.Domain.Enums;
+using TripService.Domain.Models;
 using TripService.Domain.ValueObjects;
 
 namespace TripService.Domain.Entities;
@@ -9,54 +10,37 @@ public class Trip
     private readonly List<TripStop> _tripStops = [];
     public Guid Id { get; private set; }
     public Guid BusId { get; private set; }
-    public Guid RouteId { get; private set; }
     public TripStatus Status { get; private set; }
 
     public IReadOnlyCollection<TripStop> TripStops => _tripStops;
 
-    public static Trip Create(Route route, Guid busId, IReadOnlyCollection<StopTime> timetable)
+    public static Trip Create(List<CreateTripStopDefinition> tripStops, Guid busId)
     {
-        ArgumentNullException.ThrowIfNull(route);
-        ArgumentNullException.ThrowIfNull(timetable);
+        ArgumentNullException.ThrowIfNull(tripStops);
         
         if(busId == Guid.Empty)
         {
             throw new ArgumentException("Bus id cannot be empty GUID");
         }
-        if (route.Id == Guid.Empty)
+        if(tripStops.Count < 2)
         {
-            throw new ArgumentException("Route id cannot be empty GUID");
-        }
-
-        if (route.Status != RouteStatus.Active)
-        {
-            throw new InvalidOperationException("Cannot create a trip from an inactive route");
-        }
-
-        var routeSequence = route.RouteStops.Select(s => s.SequenceNumber).Order();
-        var timetableSequence = timetable.Select(t => t.SequenceNumber).Order();
-
-        if (!routeSequence.SequenceEqual(timetableSequence))
-        {
-            throw new ArgumentException("Timetable must have exactly one entry for each route stop", nameof(timetable));
+            throw new ArgumentException("A trip must have at least two stops", nameof(tripStops));
         }
 
         var trip = new Trip
         {
             Id = Guid.NewGuid(),
-            RouteId = route.Id,
             BusId = busId,
             Status = TripStatus.Scheduled
         };
 
-        var timesBySequence = timetable.ToDictionary(t => t.SequenceNumber);
-
-        foreach (var routeStop in route.RouteStops.OrderBy(s => s.SequenceNumber))
+        foreach (var stop in tripStops.OrderBy(s => s.SequenceNumber))
         {
-            var times = timesBySequence[routeStop.SequenceNumber];
-
             trip._tripStops.Add(TripStop.Create(
-                routeStop.StopId, routeStop.SequenceNumber, times.ArrivalTime, times.DepartureTime));
+                stop.StopId,
+                stop.SequenceNumber,
+                stop.ArrivalTime,
+                stop.DepartureTime));
         }
 
         ValidateTimetable(trip._tripStops);

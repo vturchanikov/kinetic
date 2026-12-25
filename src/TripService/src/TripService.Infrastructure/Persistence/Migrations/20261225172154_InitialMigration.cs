@@ -44,18 +44,11 @@ namespace TripService.Infrastructure.Persistence.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     BusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    RouteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Status = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Trips", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Trips_Routes_RouteId",
-                        column: x => x.RouteId,
-                        principalTable: "Routes",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -184,11 +177,6 @@ namespace TripService.Infrastructure.Persistence.Migrations
                 column: "LocalityId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Trips_RouteId",
-                table: "Trips",
-                column: "RouteId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_TripStops_StopId",
                 table: "TripStops",
                 column: "StopId");
@@ -210,6 +198,9 @@ namespace TripService.Infrastructure.Persistence.Migrations
                 name: "TripStops");
 
             migrationBuilder.DropTable(
+                name: "Routes");
+
+            migrationBuilder.DropTable(
                 name: "Stops");
 
             migrationBuilder.DropTable(
@@ -217,9 +208,6 @@ namespace TripService.Infrastructure.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "Localities");
-
-            migrationBuilder.DropTable(
-                name: "Routes");
 
             migrationBuilder.DropTable(
                 name: "States");

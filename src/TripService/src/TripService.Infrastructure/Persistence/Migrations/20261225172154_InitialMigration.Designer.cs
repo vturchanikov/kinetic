@@ -12,7 +12,7 @@ using TripService.Infrastructure.Persistence;
 namespace TripService.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(TripDbContext))]
-    [Migration("20261223170658_InitialMigration")]
+    [Migration("20261225172154_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />
@@ -159,15 +159,10 @@ namespace TripService.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("BusId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("RouteId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("RouteId");
 
                     b.ToTable("Trips", (string)null);
                 });
@@ -208,7 +203,7 @@ namespace TripService.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("TripService.Domain.Entities.Locality", b =>
                 {
                     b.HasOne("TripService.Domain.Entities.State", "State")
-                        .WithMany("Localities")
+                        .WithMany()
                         .HasForeignKey("StateId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -233,20 +228,9 @@ namespace TripService.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TripService.Domain.Entities.Stop", b =>
                 {
-                    b.HasOne("TripService.Domain.Entities.Locality", "Locality")
-                        .WithMany("Stops")
-                        .HasForeignKey("LocalityId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Locality");
-                });
-
-            modelBuilder.Entity("TripService.Domain.Entities.Trip", b =>
-                {
-                    b.HasOne("TripService.Domain.Entities.Route", null)
+                    b.HasOne("TripService.Domain.Entities.Locality", null)
                         .WithMany()
-                        .HasForeignKey("RouteId")
+                        .HasForeignKey("LocalityId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
@@ -266,19 +250,9 @@ namespace TripService.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TripService.Domain.Entities.Locality", b =>
-                {
-                    b.Navigation("Stops");
-                });
-
             modelBuilder.Entity("TripService.Domain.Entities.Route", b =>
                 {
                     b.Navigation("RouteStops");
-                });
-
-            modelBuilder.Entity("TripService.Domain.Entities.State", b =>
-                {
-                    b.Navigation("Localities");
                 });
 
             modelBuilder.Entity("TripService.Domain.Entities.Trip", b =>
