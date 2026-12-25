@@ -28,7 +28,7 @@ public class LocalityConfiguration : IEntityTypeConfiguration<Locality>
             .IsUnique();
 
         builder.HasOne(x => x.State)
-            .WithMany(x => x.Localities)
+            .WithMany()
             .HasForeignKey(x => x.StateId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);

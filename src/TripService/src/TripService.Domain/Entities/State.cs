@@ -9,8 +9,6 @@ public class State
     public string Name { get; private set; } = null!;
     public StateCode Code { get; private set; } = null!;
 
-    public ICollection<Locality> Localities { get; private set; } = [];
-
 
     public static State Create(string name, StateCode code)
     {

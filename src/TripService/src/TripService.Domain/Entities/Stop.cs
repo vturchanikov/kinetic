@@ -8,8 +8,6 @@ public class Stop
     public int LocalityId { get; private set; }
     public string Address { get; private set; } = null!;
 
-    public Locality Locality { get; private set; } = null!;
-
     public static Stop Create(string name, int localityId, string address)
     {
         if (string.IsNullOrWhiteSpace(name))

@@ -23,8 +23,8 @@ public class StopConfiguration : IEntityTypeConfiguration<Stop>
             .IsRequired()
             .HasMaxLength(200);
 
-        builder.HasOne(x => x.Locality)
-            .WithMany(x => x.Stops)
+        builder.HasOne<Locality>()
+            .WithMany()
             .HasForeignKey(x => x.LocalityId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
